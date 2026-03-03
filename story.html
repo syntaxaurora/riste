@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Badalte Gay Rishte 😏</title>
+<style>
+    body {
+        background-color: #ffe6f0; 
+        color: #5a005a; 
+        font-family: 'Comic Sans MS', 'Chalkboard', 'Arial', sans-serif;
+        text-align: center;
+        padding: 50px;
+    }
+
+    #story {
+        font-size: 22px;
+        line-height: 1.6;
+        margin: 40px auto;
+        max-width: 700px;
+        min-height: 150px;
+        background-color: #fff0f5;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 0 15px #ff99cc;
+    }
+
+    .choice {
+        display: block;
+        margin: 15px auto;
+        padding: 12px 25px;
+        font-size: 18px;
+        background-color: #ff99cc;
+        color: #5a005a;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        width: 50%;
+        transition: 0.3s;
+    }
+
+    .choice:hover {
+        background-color: #ff66b3;
+        transform: scale(1.05);
+    }
+
+    h1 {
+        font-family: 'Comic Sans MS', 'Chalkboard', cursive;
+        color: #ff3399;
+    }
+</style>
+</head>
+<body>
+
+<h1>Badalte Gay Rishte 😏</h1>
+
+<div id="story">Will Ezro get a happy ending?</div>
+
+<div id="choices">
+    <button class="choice" onclick="showScene('start')">No ❌</button>
+    <button class="choice" onclick="showScene('start')">No ❌</button>
+</div>
+
+<script>
+const scenes = {
+    start: {
+        text: "Ezro sees Aryan and Sanskar together and thinks he hates them. Coco appears glowing in the rain.",
+        choices: [
+            { text: "Talk to Coco", next: "talkCoco" },
+            { text: "Run away silently", next: "runAway" }
+        ]
+    },
+    talkCoco: {
+        text: "Aryan says 'I might start liking Sanskar.' Ezro heartbreaks 💔.",
+        choices: [
+            { text: "Confess to Aryan", next: "confessAryan" },
+            { text: "Step back and think", next: "thinkBack" }
+        ]
+    },
+    runAway: {
+        text: "Ezro tiptoes away. Dev appears: 'I will take my Aryan back!'",
+        choices: [
+            { text: "Fight Dev", next: "fightDev" },
+            { text: "Hide and observe", next: "hideObserve" }
+        ]
+    },
+    confessAryan: {
+        text: "Ezro says 'I lobe you' 😅. Aryan looks shocked. Sanskar sees everything.",
+        choices: [
+            { text: "Aryan hugs Sanskar", next: "aryanSanskar" },
+            { text: "Aryan stays silent", next: "aryanSilent" }
+        ]
+    },
+    thinkBack: {
+        text: "Ezro sees Aryan and Sanskar holding hands.",
+        choices: [
+            { text: "Approach Aryan carefully", next: "approachAryan" },
+            { text: "Leave the scene", next: "leaveScene" }
+        ]
+    },
+    hideObserve: {
+        text: "Ezro hides. Aryan looks conflicted. Sanskar watches.",
+        choices: [
+            { text: "Step out and speak", next: "stepOut" },
+            { text: "Stay hidden", next: "stayHidden" }
+        ]
+    },
+    aryanSanskar: {
+        text: "Aryan hugs Sanskar. Ezro sighs. No matter what, he cannot have a happy ending.",
+        choices: [
+            { text: "Cry", next: "ending1" },
+            { text: "Eat ice cream", next: "ending2" }
+        ]
+    },
+    aryanSilent: {
+        text: "Aryan stays silent. Dev smirks. Sanskar cries.",
+        choices: [
+            { text: "Confront Dev", next: "fightDev" },
+            { text: "Run away with Ezro", next: "leaveScene" }
+        ]
+    },
+    approachAryan: {
+        text: "Ezro tiptoes to Aryan. Aryan blushes. Sanskar smirks.",
+        choices: [
+            { text: "Hold Aryan's hand", next: "ending3" },
+            { text: "Hold both hands", next: "ending3" }
+        ]
+    },
+    leaveScene: {
+        text: "Ezro leaves. Coco arrives. Dev laughs. Storm rages.",
+        choices: [
+            { text: "Game Over", next: "ending4" }
+        ]
+    },
+    fightDev: {
+        text: "Ezro tries to fight Dev. Chaos ensues.",
+        choices: [
+            { text: "Ezro runs with Aryan", next: "ending3" },
+            { text: "Dev runs with Sanskar", next: "ending4" }
+        ]
+    },
+    stepOut: {
+        text: "Ezro speaks. Aryan is surprised. Sanskar rolls eyes.",
+        choices: [
+            { text: "Accept gay love", next: "ending3" },
+            { text: "Confess love to both and get played", next: "ending3" }
+        ]
+    },
+    stayHidden: {
+        text: "Ezro stays hidden. Aryan and Sanskar whisper. Ezro sighs.",
+        choices: [
+            { text: "Accept sadness", next: "ending2" }
+        ]
+    },
+    // Fixed endings
+    ending1: { text: "Ezro cries alone. Aryan & Sanskar drama continues. No happy ending for Ezro.", choices: [] },
+    ending2: { text: "Ezro eats ice cream alone. Heartbreak remains. Drama continues.", choices: [] },
+    ending3: { text: "Ezro awkwardly holds hands. Sadness continues. Drama persists.", choices: [] },
+    ending4: { text: "Dev escapes. Ezro sad. Aryan & Sanskar drama continues forever.", choices: [] }
+};
+
+function showScene(sceneKey) {
+    const scene = scenes[sceneKey];
+    document.getElementById("story").innerText = scene.text;
+
+    const choicesDiv = document.getElementById("choices");
+    choicesDiv.innerHTML = '';
+
+    if (scene.choices.length === 0) {
+        const restartBtn = document.createElement('button');
+        restartBtn.className = 'choice';
+        restartBtn.innerText = "Restart Game";
+        restartBtn.onclick = () => showScene('start');
+        choicesDiv.appendChild(restartBtn);
+    } else {
+        scene.choices.forEach(choice => {
+            const btn = document.createElement('button');
+            btn.className = 'choice';
+            btn.innerText = choice.text;
+            btn.onclick = () => showScene(choice.next);
+            choicesDiv.appendChild(btn);
+        });
+    }
+}
+
+function startGame() {
+    showScene('start');
+}
+</script>
+
+</body>
+</html>
